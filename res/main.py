@@ -53,7 +53,7 @@
 # if __name__ == "__main__":
 #     # 配置参数
 #     pdf_files = ["A1.pdf", "A2.pdf", "B1.pdf"]  # 第1本:A1.pdf 第2本:A2.pdf 第3本:B1.pdf
-#     config.json = {
+#     config = {
 #         "words": [],
 #         "length": [[], [], []],  # 0->2
 #         "difficulty": {
@@ -76,10 +76,10 @@
 #     # with open("./test/only_pages_result.json", "w", encoding="utf-8") as f:
 #     #     f.write(json_result)
 #     dataInfo = {}
-#     with open("data.json.json", "r", encoding="utf-8") as file:
-#         data.json = json.load(file)
+#     with open("data.json", "r", encoding="utf-8") as file:
+#         data = json.load(file)
 #     id = 0
-#     for text in data.json:
+#     for text in data:
 #         if len(text) <= 1:
 #             continue
 #         print(f"{id + 1}: {text}")
@@ -98,18 +98,18 @@
 #         #     f.write(json.dumps(info, ensure_ascii=False, indent=2))
 #         dataInfo[str(id)] = info
 #
-#         config.json["words"].append(id)
+#         config["words"].append(id)
 #         if 2 <= len(text) <= 4:
-#             config.json["length"][len(text) - 2].append(id)
-#         config.json["difficulty"]["normal"].append(id)
+#             config["length"][len(text) - 2].append(id)
+#         config["difficulty"]["normal"].append(id)
 #
-#     with open("DataBase/config.json", "w", encoding="utf-8") as file:
-#         file.write(json.dumps(config.json, ensure_ascii=False, indent=2))
-#     with open("DataBase/data.json", "w", encoding="utf-8") as file:
+#     with open("DataBase/config", "w", encoding="utf-8") as file:
+#         file.write(json.dumps(config, ensure_ascii=False, indent=2))
+#     with open("DataBase/data", "w", encoding="utf-8") as file:
 #         file.write(json.dumps(dataInfo, ensure_ascii=False, indent=2))
 import json
 
-with open("DataBase/config.json", "rw", encoding="utf-8") as f:
+with open("DataBase/config", "rw", encoding="utf-8") as f:
     info = json.loads(f.read())
     for i in range(len(info["words"])):
         info["words"][i] = str(info["words"][i])
